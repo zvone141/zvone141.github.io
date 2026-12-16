@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blaž Novak – razvoj elektronike in izdelkov</title>
-<meta name="description" content="Blaž Novak, razvijalec elektronike in izdelkov pri L-TEK. Načrtovanje vezij, vgrajena programska oprema, mehanska zasnova in izdelava prototipov.">
+<meta name="description" content="Blaž Novak, razvijalec elektronike in izdelkov pri L-TEK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --mask:#0f3d2e;      /* solder mask */
-  --mask-2:#16513d;
-  --gold:#d4ae55;      /* ENIG gold */
+  --mask:#0f3d2e;
+  --gold:#d4ae55;
   --paper:#f3f5f1;
   --ink:#16221d;
   --muted:#51615a;
@@ -27,10 +26,15 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
-/* hero */
+/* language switch */
+.lang{position:absolute;top:20px;right:24px;z-index:2;display:flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{font:500 .9rem "IBM Plex Sans",sans-serif;background:transparent;color:#eef4ef;border:0;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--mask)}
+.lang button:focus-visible{outline-offset:-3px}
+
 .hero{background:var(--mask);color:#eef4ef;position:relative;overflow:hidden}
 .traces{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-top:88px;padding-bottom:88px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-top:96px;padding-bottom:88px}
 .hero h1{font-size:clamp(3rem,8vw,5.6rem);font-weight:700;letter-spacing:-.02em}
 .role{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.2rem,2.4vw,1.55rem);color:var(--gold);margin:16px 0 20px}
 .lead{max-width:34rem;color:#d3e0d7;margin:0 0 32px}
@@ -38,9 +42,10 @@ a{color:inherit}
 .btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1.5px solid var(--gold);text-decoration:none;font-weight:500}
 .btn.fill{background:var(--gold);color:var(--mask)}
 .btn:hover{background:#e6c978;color:var(--mask)}
+.btn.dark{background:var(--mask);border-color:var(--mask);color:#fff}
+.btn.dark:hover{background:var(--gold);border-color:var(--gold);color:var(--mask)}
 .photo{width:240px;height:240px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);box-shadow:0 0 0 10px rgba(212,174,85,.18)}
 
-/* sections */
 section{padding:72px 0;border-bottom:1px solid var(--line)}
 section:last-of-type{border-bottom:0}
 h2{font-size:clamp(1.7rem,3.4vw,2.2rem);margin-bottom:32px}
@@ -66,7 +71,7 @@ h2{font-size:clamp(1.7rem,3.4vw,2.2rem);margin-bottom:32px}
 footer{background:var(--mask);color:#a9bdb1;padding:24px 0;font-size:.9rem}
 
 @media (max-width:760px){
-  .hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:56px}
+  .hero .wrap{grid-template-columns:1fr;padding-top:72px;padding-bottom:56px}
   .photo{order:-1;width:160px;height:160px}
   .timeline li{grid-template-columns:1fr;gap:6px}
 }
@@ -75,7 +80,10 @@ footer{background:var(--mask);color:#a9bdb1;padding:24px 0;font-size:.9rem}
 <body>
 
 <header class="hero">
-  <!-- dekorativne vezne proge -->
+  <div class="lang" role="group" aria-label="Jezik / Language">
+    <button type="button" data-lang="sl" aria-pressed="true">SL</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
   <svg class="traces" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g fill="none" stroke="#2f7a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M0 90H220L260 130H520L560 90H820"/>
@@ -94,56 +102,47 @@ footer{background:var(--mask);color:#a9bdb1;padding:24px 0;font-size:.9rem}
   <div class="wrap">
     <div>
       <h1>Blaž Novak</h1>
-      <p class="role">Razvoj elektronike in izdelkov</p>
-      <p class="lead">Zamisli spreminjam v delujoče izdelke: od vezja in programske kode do ohišja, ki ga lahko primeš v roke.</p>
+      <p class="role" data-i18n="role"></p>
+      <p class="lead" data-i18n="lead"></p>
       <div class="links">
-        <a class="btn fill" href="mailto:blaznovak.novak1@gmail.com">Piši mi</a>
-        <a class="btn" href="https://github.com/zvone141">GitHub</a>
-        <a class="btn" href="#izkusnje">Izkušnje</a>
+        <a class="btn fill" href="mailto:blaznovak.novak1@gmail.com" data-i18n="btn_mail"></a>
+        <a class="btn" href="https://www.linkedin.com/in/bla%C5%BE-novak-231606a3/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/zvone141" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-    <img class="photo" src="photo.jpg" alt="Portret: Blaž Novak" width="240" height="240">
+    <img class="photo" src="photo.jpg" alt="" data-i18n-alt="photo_alt" width="240" height="240">
   </div>
 </header>
 
 <main>
   <section id="delo">
     <div class="wrap">
-      <h2>Kaj počnem</h2>
+      <h2 data-i18n="h_do"></h2>
       <div class="skills">
-        <div>
-          <h3>Elektronika in programiranje</h3>
-          <p>Načrtovanje tiskanih vezij ter programiranje mikrokrmilnikov STM32, ESP32 in Atmel. Grafični vmesniki s TouchGFX.</p>
-        </div>
-        <div>
-          <h3>Mehanska zasnova</h3>
-          <p>Ohišja, nosilci in testne priprave po meri, ki jih prototipiram s 3D tiskom.</p>
-        </div>
-        <div>
-          <h3>Izdelava</h3>
-          <p>Delo s CNC stroji ter UV in CO2 laserji. Od prvega prototipa do prenosa v proizvodnjo.</p>
-        </div>
+        <div><h3 data-i18n="do1h"></h3><p data-i18n="do1p"></p></div>
+        <div><h3 data-i18n="do2h"></h3><p data-i18n="do2p"></p></div>
+        <div><h3 data-i18n="do3h"></h3><p data-i18n="do3p"></p></div>
       </div>
     </div>
   </section>
 
   <section id="izkusnje">
     <div class="wrap">
-      <h2>Izkušnje</h2>
+      <h2 data-i18n="h_exp"></h2>
       <ul class="timeline">
         <li>
-          <div class="when"><strong>L-TEK d.o.o.</strong>2017 – danes<br>Šentjernej</div>
+          <div class="when" data-i18n="lt_when"></div>
           <div>
-            <h3>Razvoj elektronike in izdelkov</h3>
-            <p>Pri podjetju za izdelavo tiskanih vezij sem začel kot študent na praksi, leta 2019 pa postal redno zaposlen.</p>
-            <p>Začel sem z Python backendom za zajem, shranjevanje in prikaz podatkov iz IoT senzorjev. Nato sem uvedel depanelizacijo s CNC strojem. Danes izdelujem testne in programske naprave, ki pospešujejo proizvodnjo, ter programiram zaslone s TouchGFX za STM32.</p>
+            <h3 data-i18n="lt_h"></h3>
+            <p data-i18n="lt_p1"></p>
+            <p data-i18n="lt_p2"></p>
           </div>
         </li>
         <li>
-          <div class="when"><strong>Enolyse d.o.o.</strong>2014 – 2015<br>Brežice</div>
+          <div class="when" data-i18n="en_when"></div>
           <div>
-            <h3>Razvoj (R&amp;D)</h3>
-            <p>V zagonskem podjetju smo razvijali senzor za samodejno merjenje sladkorja v vinu med fermentacijo. Izdelal sem testne naprave za zajem podatkov, nato pa spreminjal tiskana vezja in pripravljal dokumentacijo za proizvodnjo.</p>
+            <h3 data-i18n="en_h"></h3>
+            <p data-i18n="en_p"></p>
           </div>
         </li>
       </ul>
@@ -152,41 +151,32 @@ footer{background:var(--mask);color:#a9bdb1;padding:24px 0;font-size:.9rem}
 
   <section id="orodja">
     <div class="wrap">
-      <h2>Orodja</h2>
+      <h2 data-i18n="h_tools"></h2>
       <ul class="tools">
         <li>C / C++</li><li>Python</li><li>STM32</li><li>ESP32</li><li>Atmel</li>
         <li>TouchGFX</li><li>Eagle</li><li>InfluxDB</li><li>Grafana</li>
-        <li>Git</li><li>LinuxCNC</li><li>CamBam</li><li>G-koda</li>
-        <li>3D tisk</li><li>UV in CO2 laser</li><li>HTML / JavaScript</li>
+        <li>Git</li><li>LinuxCNC</li><li>CamBam</li>
+        <li data-i18n="t_gcode"></li><li data-i18n="t_3d"></li><li data-i18n="t_laser"></li><li>HTML / JavaScript</li>
       </ul>
     </div>
   </section>
 
   <section id="izobrazba">
     <div class="wrap">
-      <h2>Izobrazba</h2>
+      <h2 data-i18n="h_edu"></h2>
       <div class="edu">
-        <div>
-          <h3>Višja strokovna šola, elektrotehnik</h3>
-          <p>ECNM, Novo mesto. Vsi izpiti opravljeni.</p>
-        </div>
-        <div>
-          <h3>Elektrotehnik</h3>
-          <p>Šolski center Novo mesto, 2014</p>
-        </div>
-        <div>
-          <h3>Elektrikar</h3>
-          <p>Šolski center Novo mesto, 2012</p>
-        </div>
+        <div><h3 data-i18n="edu1h"></h3><p data-i18n="edu1p"></p></div>
+        <div><h3 data-i18n="edu2h"></h3><p data-i18n="edu2p"></p></div>
+        <div><h3 data-i18n="edu3h"></h3><p data-i18n="edu3p"></p></div>
       </div>
     </div>
   </section>
 
   <section id="kontakt" class="contact">
     <div class="wrap">
-      <h2>Kontakt</h2>
-      <p>Rad se povežem z inženirji, izdelovalci in inovatorji. Če imaš idejo ali projekt, mi piši.</p>
-      <a class="btn fill" href="mailto:blaznovak.novak1@gmail.com" style="color:var(--mask);background:var(--mask);color:#fff;border-color:var(--mask)">blaznovak.novak1@gmail.com</a>
+      <h2 data-i18n="h_contact"></h2>
+      <p data-i18n="contact_p"></p>
+      <a class="btn dark" href="mailto:blaznovak.novak1@gmail.com">blaznovak.novak1@gmail.com</a>
     </div>
   </section>
 </main>
@@ -194,6 +184,94 @@ footer{background:var(--mask);color:#a9bdb1;padding:24px 0;font-size:.9rem}
 <footer>
   <div class="wrap">© <span id="y">2026</span> Blaž Novak</div>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+
+<script>
+const T = {
+  sl: {
+    title: "Blaž Novak – razvoj elektronike in izdelkov",
+    desc: "Blaž Novak, razvijalec elektronike in izdelkov pri L-TEK.",
+    photo_alt: "Portret: Blaž Novak",
+    role: "Razvoj elektronike in izdelkov",
+    lead: "Zamisli spreminjam v delujoče izdelke: od vezja in programske kode do ohišja, ki ga lahko primeš v roke.",
+    btn_mail: "Piši mi",
+    h_do: "Kaj počnem",
+    do1h: "Elektronika in programiranje",
+    do1p: "Načrtovanje tiskanih vezij ter programiranje mikrokrmilnikov STM32, ESP32 in Atmel. Grafični vmesniki s TouchGFX.",
+    do2h: "Mehanska zasnova",
+    do2p: "Ohišja, nosilci in testne priprave po meri, ki jih prototipiram s 3D tiskom.",
+    do3h: "Izdelava",
+    do3p: "Delo s CNC stroji ter UV in CO2 laserji. Od prvega prototipa do prenosa v proizvodnjo.",
+    h_exp: "Izkušnje",
+    lt_when: "<strong>L-TEK d.o.o.</strong>2017 – danes<br>Šentjernej",
+    lt_h: "Razvoj elektronike in izdelkov",
+    lt_p1: "Pri podjetju za izdelavo tiskanih vezij sem začel kot študent na praksi, leta 2019 pa postal redno zaposlen.",
+    lt_p2: "Začel sem z Python backendom za zajem, shranjevanje in prikaz podatkov iz IoT senzorjev. Nato sem uvedel depanelizacijo s CNC strojem. Danes izdelujem testne in programske naprave, ki pospešujejo proizvodnjo, ter programiram zaslone s TouchGFX za STM32.",
+    en_when: "<strong>Enolyse d.o.o.</strong>2014 – 2015<br>Brežice",
+    en_h: "Razvoj (R&amp;D)",
+    en_p: "V zagonskem podjetju smo razvijali senzor za samodejno merjenje sladkorja v vinu med fermentacijo. Izdelal sem testne naprave za zajem podatkov, nato pa spreminjal tiskana vezja in pripravljal dokumentacijo za proizvodnjo.",
+    h_tools: "Orodja",
+    t_gcode: "G-koda", t_3d: "3D tisk", t_laser: "UV in CO2 laser",
+    h_edu: "Izobrazba",
+    edu1h: "Višja strokovna šola, elektrotehnik", edu1p: "ECNM, Novo mesto. Vsi izpiti opravljeni.",
+    edu2h: "Elektrotehnik", edu2p: "Šolski center Novo mesto, 2014",
+    edu3h: "Elektrikar", edu3p: "Šolski center Novo mesto, 2012",
+    h_contact: "Kontakt",
+    contact_p: "Rad se povežem z inženirji, izdelovalci in inovatorji. Če imaš idejo ali projekt, mi piši."
+  },
+  en: {
+    title: "Blaž Novak – Electronics & Product Developer",
+    desc: "Blaž Novak, electronics and product developer at L-TEK.",
+    photo_alt: "Portrait of Blaž Novak",
+    role: "Electronics & Product Developer",
+    lead: "I turn raw ideas into working products: from the circuit and the code to an enclosure you can hold in your hand.",
+    btn_mail: "Get in touch",
+    h_do: "What I do",
+    do1h: "Electronics & programming",
+    do1p: "PCB design and embedded programming for STM32, ESP32 and Atmel microcontrollers. Graphical interfaces with TouchGFX.",
+    do2h: "Mechanical design",
+    do2p: "Custom enclosures, brackets and test fixtures, prototyped with 3D printing.",
+    do3h: "Fabrication",
+    do3p: "Hands-on work with CNC machines and UV and CO2 lasers. From the first prototype to production handover.",
+    h_exp: "Experience",
+    lt_when: "<strong>L-TEK d.o.o.</strong>2017 – present<br>Šentjernej",
+    lt_h: "Electronics & Product Developer",
+    lt_p1: "I joined this printed circuit board manufacturer as an intern student and became a full-time employee in 2019.",
+    lt_p2: "I started with a Python backend that collects, stores and displays data from IoT sensors. Then I introduced CNC depaneling. Today I build test and programming fixtures that speed up production, and program TouchGFX displays for STM32.",
+    en_when: "<strong>Enolyse d.o.o.</strong>2014 – 2015<br>Brežice",
+    en_h: "R&amp;D",
+    en_p: "At this startup we developed a sensor for automatically measuring sugar in wine during fermentation. I built test devices for data acquisition, then modified PCBs and prepared production documentation.",
+    h_tools: "Tools",
+    t_gcode: "G-code", t_3d: "3D printing", t_laser: "UV & CO2 laser",
+    h_edu: "Education",
+    edu1h: "Higher vocational college, electrical engineering", edu1p: "ECNM, Novo mesto. All exams passed.",
+    edu2h: "Electrical technician", edu2p: "Šolski center Novo mesto, 2014",
+    edu3h: "Electrician", edu3p: "Šolski center Novo mesto, 2012",
+    h_contact: "Contact",
+    contact_p: "I'm always happy to connect with fellow engineers, makers and innovators. If you have an idea or a project, write to me."
+  }
+};
+
+function setLang(l){
+  const d = T[l];
+  document.documentElement.lang = l;
+  document.title = d.title;
+  document.querySelector('meta[name=description]').content = d.desc;
+  document.querySelectorAll('[data-i18n]').forEach(e => e.innerHTML = d[e.dataset.i18n]);
+  document.querySelectorAll('[data-i18n-alt]').forEach(e => e.alt = d[e.dataset.i18nAlt]);
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+
+let start = 'sl';
+try {
+  const s = localStorage.getItem('lang');
+  if (s === 'sl' || s === 'en') start = s;
+  else if (!/^sl/i.test(navigator.language || 'sl')) start = 'en';
+} catch (e) {}
+
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+document.getElementById('y').textContent = new Date().getFullYear();
+setLang(start);
+</script>
 </body>
 </html>
