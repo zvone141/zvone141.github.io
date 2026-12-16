@@ -1,163 +1,199 @@
 <!DOCTYPE html>
 <html lang="sl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moj Interaktivni CV</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #eef2f5;
-            color: #333;
-            height: 300vh; /* Omogoča drsenje po strani */
-        }
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            background: #2c3e50;
-            color: white;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 10;
-        }
-        header h1 { margin: 0; font-size: 1.5rem; }
-        header p { margin: 5px 0 0; font-size: 0.9rem; color: #bdc3c7; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blaž Novak – razvoj elektronike in izdelkov</title>
+<meta name="description" content="Blaž Novak, razvijalec elektronike in izdelkov pri L-TEK. Načrtovanje vezij, vgrajena programska oprema, mehanska zasnova in izdelava prototipov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mask:#0f3d2e;      /* solder mask */
+  --mask-2:#16513d;
+  --gold:#d4ae55;      /* ENIG gold */
+  --paper:#f3f5f1;
+  --ink:#16221d;
+  --muted:#51615a;
+  --line:#cfd8d2;
+  --max:1040px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
-        /* Fiksni oder, kjer se dogaja vožnja */
-        .scena {
-            position: fixed;
-            top: 100px;
-            left: 0;
-            width: 100%;
-            height: calc(100vh - 100px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+/* hero */
+.hero{background:var(--mask);color:#eef4ef;position:relative;overflow:hidden}
+.traces{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-top:88px;padding-bottom:88px}
+.hero h1{font-size:clamp(3rem,8vw,5.6rem);font-weight:700;letter-spacing:-.02em}
+.role{font-family:"Space Grotesk",sans-serif;font-size:clamp(1.2rem,2.4vw,1.55rem);color:var(--gold);margin:16px 0 20px}
+.lead{max-width:34rem;color:#d3e0d7;margin:0 0 32px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1.5px solid var(--gold);text-decoration:none;font-weight:500}
+.btn.fill{background:var(--gold);color:var(--mask)}
+.btn:hover{background:#e6c978;color:var(--mask)}
+.photo{width:240px;height:240px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);box-shadow:0 0 0 10px rgba(212,174,85,.18)}
 
-        svg {
-            width: 90%;
-            max-width: 900px;
-            height: 400px;
-            overflow: visible;
-        }
+/* sections */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.2rem);margin-bottom:32px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.skills h3{font-size:1.25rem;margin-bottom:8px;padding-top:14px;border-top:3px solid var(--mask)}
+.skills p{margin:0;color:var(--muted)}
 
-        /* Cesta */
-        .cesta {
-            fill: none;
-            stroke: #555;
-            stroke-width: 24;
-            stroke-linecap: round;
-        }
-        .crta {
-            fill: none;
-            stroke: #fff;
-            stroke-width: 2;
-            stroke-dasharray: 10, 10;
-        }
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:0 0 40px}
+.when{color:var(--muted);font-size:.95rem}
+.when strong{display:block;color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:1.1rem}
+.timeline h3{font-size:1.25rem;margin-bottom:8px}
+.timeline p{margin:0 0 10px;max-width:42rem}
 
-        /* Avtek */
-        #avto {
-            font-size: 32px;
-            offset-path: path("M 50 200 Q 250 50, 450 200 T 850 200");
-            offset-distance: 0%;
-            transition: offset-distance 0.1s ease-out;
-        }
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.tools li{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 14px;font-size:.98rem}
 
-        /* Postaje (kartice) */
-        .postaja {
-            position: absolute;
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            width: 200px;
-            opacity: 0.3;
-            transform: scale(0.95);
-            transition: all 0.3s ease;
-        }
-        .postaja.aktivna {
-            opacity: 1;
-            transform: scale(1.05);
-            border-left: 5px solid #e74c3c;
-        }
-        .postaja h3 { margin: 0 0 5px; font-size: 1rem; color: #2c3e50; }
-        .postaja p { margin: 0; font-size: 0.85rem; color: #666; }
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.edu h3{font-size:1.1rem;margin-bottom:4px}
+.edu p{margin:0;color:var(--muted)}
 
-        /* Pozicije postaj */
-        #p1 { top: 22%; left: 10%; }
-        #p2 { top: 55%; left: 32%; }
-        #p3 { top: 22%; left: 55%; }
-        #p4 { top: 55%; left: 75%; }
-    </style>
+.contact p{max-width:34rem;margin:0 0 24px}
+footer{background:var(--mask);color:#a9bdb1;padding:24px 0;font-size:.9rem}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:56px}
+  .photo{order:-1;width:160px;height:160px}
+  .timeline li{grid-template-columns:1fr;gap:6px}
+}
+</style>
 </head>
 <body>
 
-<header>
-    <h1>Moja karierna pot</h1>
-    <p>Drsi z miško navzdol (Scroll), da zapelješ avto skozi moj CV ⬇️</p>
+<header class="hero">
+  <!-- dekorativne vezne proge -->
+  <svg class="traces" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#2f7a5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 90H220L260 130H520L560 90H820"/>
+      <path d="M0 150H120L160 190H400"/>
+      <path d="M0 420H300L340 380H700L740 420H1200"/>
+      <path d="M620 0V60L660 100V260L700 300H1200"/>
+      <path d="M900 500V400L940 360V200L980 160H1200"/>
+      <path d="M1200 60H1020L980 20H900"/>
+    </g>
+    <g fill="#0f3d2e" stroke="#d4ae55" stroke-width="3">
+      <circle cx="820" cy="90" r="9"/><circle cx="400" cy="190" r="9"/>
+      <circle cx="1200" cy="300" r="9"/><circle cx="900" cy="20" r="9"/>
+      <circle cx="700" cy="380" r="9"/><circle cx="1200" cy="160" r="9"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>Blaž Novak</h1>
+      <p class="role">Razvoj elektronike in izdelkov</p>
+      <p class="lead">Zamisli spreminjam v delujoče izdelke: od vezja in programske kode do ohišja, ki ga lahko primeš v roke.</p>
+      <div class="links">
+        <a class="btn fill" href="mailto:blaznovak.novak1@gmail.com">Piši mi</a>
+        <a class="btn" href="https://github.com/zvone141">GitHub</a>
+        <a class="btn" href="#izkusnje">Izkušnje</a>
+      </div>
+    </div>
+    <img class="photo" src="photo.jpg" alt="Portret: Blaž Novak" width="240" height="240">
+  </div>
 </header>
 
-<div class="scena">
-    <svg viewBox="0 0 900 400">
-        <!-- Cesta in sredinska črta -->
-        <path class="cesta" d="M 50 200 Q 250 50, 450 200 T 850 200" />
-        <path class="crta" d="M 50 200 Q 250 50, 450 200 T 850 200" />
-        
-        <!-- Avtek (emoji obrnjen v desno) -->
-        <g id="avto">
-            <text x="-15" y="10" transform="scale(-1, 1)">🚗</text>
-        </g>
-    </svg>
-
-    <div class="postaja aktivna" id="p1">
-        <h3>1. Osnovna šola</h3>
-        <p>Prvi koraki v svet tehnike, računalništva in raziskovanja.</p>
+<main>
+  <section id="delo">
+    <div class="wrap">
+      <h2>Kaj počnem</h2>
+      <div class="skills">
+        <div>
+          <h3>Elektronika in programiranje</h3>
+          <p>Načrtovanje tiskanih vezij ter programiranje mikrokrmilnikov STM32, ESP32 in Atmel. Grafični vmesniki s TouchGFX.</p>
+        </div>
+        <div>
+          <h3>Mehanska zasnova</h3>
+          <p>Ohišja, nosilci in testne priprave po meri, ki jih prototipiram s 3D tiskom.</p>
+        </div>
+        <div>
+          <h3>Izdelava</h3>
+          <p>Delo s CNC stroji ter UV in CO2 laserji. Od prvega prototipa do prenosa v proizvodnjo.</p>
+        </div>
+      </div>
     </div>
-    <div class="postaja" id="p2">
-        <h3>2. Srednja šola</h3>
-        <p>Smer elektrotehnika / računalništvo. Prvi projekti z mikrokrmilniki.</p>
+  </section>
+
+  <section id="izkusnje">
+    <div class="wrap">
+      <h2>Izkušnje</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when"><strong>L-TEK d.o.o.</strong>2017 – danes<br>Šentjernej</div>
+          <div>
+            <h3>Razvoj elektronike in izdelkov</h3>
+            <p>Pri podjetju za izdelavo tiskanih vezij sem začel kot študent na praksi, leta 2019 pa postal redno zaposlen.</p>
+            <p>Začel sem z Python backendom za zajem, shranjevanje in prikaz podatkov iz IoT senzorjev. Nato sem uvedel depanelizacijo s CNC strojem. Danes izdelujem testne in programske naprave, ki pospešujejo proizvodnjo, ter programiram zaslone s TouchGFX za STM32.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when"><strong>Enolyse d.o.o.</strong>2014 – 2015<br>Brežice</div>
+          <div>
+            <h3>Razvoj (R&amp;D)</h3>
+            <p>V zagonskem podjetju smo razvijali senzor za samodejno merjenje sladkorja v vinu med fermentacijo. Izdelal sem testne naprave za zajem podatkov, nato pa spreminjal tiskana vezja in pripravljal dokumentacijo za proizvodnjo.</p>
+          </div>
+        </li>
+      </ul>
     </div>
-    <div class="postaja" id="p3">
-        <h3>3. Fakulteta</h3>
-        <p>Poglobljeno znanje programiranja, IoT sistemov in ESP32.</p>
+  </section>
+
+  <section id="orodja">
+    <div class="wrap">
+      <h2>Orodja</h2>
+      <ul class="tools">
+        <li>C / C++</li><li>Python</li><li>STM32</li><li>ESP32</li><li>Atmel</li>
+        <li>TouchGFX</li><li>Eagle</li><li>InfluxDB</li><li>Grafana</li>
+        <li>Git</li><li>LinuxCNC</li><li>CamBam</li><li>G-koda</li>
+        <li>3D tisk</li><li>UV in CO2 laser</li><li>HTML / JavaScript</li>
+      </ul>
     </div>
-    <div class="postaja" id="p4">
-        <h3>4. Prva zaposlitev</h3>
-        <p>Razvoj strojne in programske opreme v praksi.</p>
+  </section>
+
+  <section id="izobrazba">
+    <div class="wrap">
+      <h2>Izobrazba</h2>
+      <div class="edu">
+        <div>
+          <h3>Višja strokovna šola, elektrotehnik</h3>
+          <p>ECNM, Novo mesto. Vsi izpiti opravljeni.</p>
+        </div>
+        <div>
+          <h3>Elektrotehnik</h3>
+          <p>Šolski center Novo mesto, 2014</p>
+        </div>
+        <div>
+          <h3>Elektrikar</h3>
+          <p>Šolski center Novo mesto, 2012</p>
+        </div>
+      </div>
     </div>
-</div>
+  </section>
 
-<script>
-    const avto = document.getElementById('avto');
-    const postaje = [
-        { el: document.getElementById('p1'), prag: 0 },
-        { el: document.getElementById('p2'), prag: 30 },
-        { el: document.getElementById('p3'), prag: 60 },
-        { el: document.getElementById('p4'), prag: 85 }
-    ];
+  <section id="kontakt" class="contact">
+    <div class="wrap">
+      <h2>Kontakt</h2>
+      <p>Rad se povežem z inženirji, izdelovalci in inovatorji. Če imaš idejo ali projekt, mi piši.</p>
+      <a class="btn fill" href="mailto:blaznovak.novak1@gmail.com" style="color:var(--mask);background:var(--mask);color:#fff;border-color:var(--mask)">blaznovak.novak1@gmail.com</a>
+    </div>
+  </section>
+</main>
 
-    window.addEventListener('scroll', () => {
-        // Izračun odstotka drsenja po strani
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const odstotek = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-        
-        // Premik avta po poti
-        avto.style.offsetDistance = odstotek + '%';
-
-        // Poudarjanje aktivne postaje
-        postaje.forEach((p, index) => {
-            const naslednjiPrag = postaje[index + 1] ? postaje[index + 1].prag : 101;
-            if (odstotek >= p.prag && odstotek < naslednjiPrag) {
-                p.el.classList.add('aktivna');
-            } else {
-                p.el.classList.remove('aktivna');
-            }
-        });
-    });
-</script>
-
+<footer>
+  <div class="wrap">© <span id="y">2026</span> Blaž Novak</div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
