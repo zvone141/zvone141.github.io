@@ -3,30 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moja spletna stran</title>
+    <title>Moj Interaktivni CV</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            max-width: 700px;
-            margin: 60px auto;
-            padding: 20px;
-            line-height: 1.6;
-            background-color: #f4f4f9;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f5;
             color: #333;
+            height: 300vh; /* Omogoča drsenje po strani */
         }
-        .kartica {
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        header p { margin: 5px 0 0; font-size: 0.9rem; color: #bdc3c7; }
+
+        /* Fiksni oder, kjer se dogaja vožnja */
+        .scena {
+            position: fixed;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 100px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        svg {
+            width: 90%;
+            max-width: 900px;
+            height: 400px;
+            overflow: visible;
+        }
+
+        /* Cesta */
+        .cesta {
+            fill: none;
+            stroke: #555;
+            stroke-width: 24;
+            stroke-linecap: round;
+        }
+        .crta {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2;
+            stroke-dasharray: 10, 10;
+        }
+
+        /* Avtek */
+        #avto {
+            font-size: 32px;
+            offset-path: path("M 50 200 Q 250 50, 450 200 T 850 200");
+            offset-distance: 0%;
+            transition: offset-distance 0.1s ease-out;
+        }
+
+        /* Postaje (kartice) */
+        .postaja {
+            position: absolute;
             background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 200px;
+            opacity: 0.3;
+            transform: scale(0.95);
+            transition: all 0.3s ease;
         }
-        h1 { color: #0066cc; }
+        .postaja.aktivna {
+            opacity: 1;
+            transform: scale(1.05);
+            border-left: 5px solid #e74c3c;
+        }
+        .postaja h3 { margin: 0 0 5px; font-size: 1rem; color: #2c3e50; }
+        .postaja p { margin: 0; font-size: 0.85rem; color: #666; }
+
+        /* Pozicije postaj */
+        #p1 { top: 22%; left: 10%; }
+        #p2 { top: 55%; left: 32%; }
+        #p3 { top: 22%; left: 55%; }
+        #p4 { top: 55%; left: 75%; }
     </style>
 </head>
 <body>
-    <div class="kartica">
-        <h1>Pozdravljen na moji strani!</h1>
-        <p>To je moja prva spletna stran, ki gostuje na GitHub Pages.</p>
+
+<header>
+    <h1>Moja karierna pot</h1>
+    <p>Drsi z miško navzdol (Scroll), da zapelješ avto skozi moj CV ⬇️</p>
+</header>
+
+<div class="scena">
+    <svg viewBox="0 0 900 400">
+        <!-- Cesta in sredinska črta -->
+        <path class="cesta" d="M 50 200 Q 250 50, 450 200 T 850 200" />
+        <path class="crta" d="M 50 200 Q 250 50, 450 200 T 850 200" />
+        
+        <!-- Avtek (emoji obrnjen v desno) -->
+        <g id="avto">
+            <text x="-15" y="10" transform="scale(-1, 1)">🚗</text>
+        </g>
+    </svg>
+
+    <div class="postaja aktivna" id="p1">
+        <h3>1. Osnovna šola</h3>
+        <p>Prvi koraki v svet tehnike, računalništva in raziskovanja.</p>
     </div>
+    <div class="postaja" id="p2">
+        <h3>2. Srednja šola</h3>
+        <p>Smer elektrotehnika / računalništvo. Prvi projekti z mikrokrmilniki.</p>
+    </div>
+    <div class="postaja" id="p3">
+        <h3>3. Fakulteta</h3>
+        <p>Poglobljeno znanje programiranja, IoT sistemov in ESP32.</p>
+    </div>
+    <div class="postaja" id="p4">
+        <h3>4. Prva zaposlitev</h3>
+        <p>Razvoj strojne in programske opreme v praksi.</p>
+    </div>
+</div>
+
+<script>
+    const avto = document.getElementById('avto');
+    const postaje = [
+        { el: document.getElementById('p1'), prag: 0 },
+        { el: document.getElementById('p2'), prag: 30 },
+        { el: document.getElementById('p3'), prag: 60 },
+        { el: document.getElementById('p4'), prag: 85 }
+    ];
+
+    window.addEventListener('scroll', () => {
+        // Izračun odstotka drsenja po strani
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const odstotek = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        
+        // Premik avta po poti
+        avto.style.offsetDistance = odstotek + '%';
+
+        // Poudarjanje aktivne postaje
+        postaje.forEach((p, index) => {
+            const naslednjiPrag = postaje[index + 1] ? postaje[index + 1].prag : 101;
+            if (odstotek >= p.prag && odstotek < naslednjiPrag) {
+                p.el.classList.add('aktivna');
+            } else {
+                p.el.classList.remove('aktivna');
+            }
+        });
+    });
+</script>
+
 </body>
 </html>
